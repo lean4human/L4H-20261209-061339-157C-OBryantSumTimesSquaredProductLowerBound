@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-061339-157C-OBryantSumTimesSquaredProductLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a set of $n$ positive integers. Is the displayed inequality in Conjecture 1 true for every such $A$?\n$$\n|A+A|\\,|AA|^2 \\ge \\frac{n(n+1)}{2}(2n+1)^2.\n$$",
+          "title": "O’Bryant’s conjectured lower bound for the sumset size times the squared product-set size",
+          "value": "The inequality is a quantitative restriction on how small the sumset and product set can be simultaneously, with the product-set size weighted quadratically. Theorem 5 allows the printed bound to be tested against the exact small-cardinality spectrum."
+        },
+        "zh": {
+          "statement": "设 $A$ 是由 $n$ 个正整数组成的集合。猜想 1 印出的不等式是否对每个这样的 $A$ 都成立？\n$$\n|A+A|\\,|AA|^2 \\ge \\frac{n(n+1)}{2}(2n+1)^2.\n$$",
+          "title": "O’Bryant 的和集基数与乘积集基数平方之积的下界猜想",
+          "value": "这个不等式定量限制和集与乘积集能同时有多小，其中乘积集基数以平方计入。定理 5 给出小基数的精确和积谱，可用来检验印出的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin O’Bryant"
+        ],
+        "locator": "§1, p. 2, Conjecture 1, displayed inequality.",
+        "path": "README.md",
+        "prior_credit": "Kevin O’Bryant poses the inequality in Conjecture 1. His Theorem 5 gives the two-element sum-product spectrum as {(3, 3)}. Substituting n = 2 and the two cardinalities into the displayed inequality yields 27 ≥ 75, which refutes it as printed.",
+        "revision": "bb985117d8679e8c82fb586e81020d845d4f97c6",
+        "sha256": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875"
+      },
+      "state": "preparing",
+      "target_digest": "75d408aae3d0ac2676735c79aed005d90e8e1c5ae7ae532c228d44916a379411"
+    }
+  }
 }

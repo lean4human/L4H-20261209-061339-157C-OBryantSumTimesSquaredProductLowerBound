@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a set of $n$ positive integers. Is the displayed inequality in Conjecture 1 true for every such $A$?",
+      "id": "positive-integer-domain-and-universal-quantifier",
+      "lean_fragment": "∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $n=|A|$, $A+A=\\{a+b:a,b\\in A\\}$, and $AA=\\{ab:a,b\\in A\\}$. The conjecture specifies no lower bound on $n$.",
+      "id": "cardinality-and-pointwise-sum-and-product",
+      "lean_fragment": "let n := A.card\n    (n * (n + 1) / 2) * (2 * n + 1) ^ 2 ≤ (A + A).card * (A * A).card ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|A+A|\\,|AA|^2 \\ge \\frac{n(n+1)}{2}(2n+1)^2.",
+      "id": "literal-quantitative-lower-bound-formula",
+      "lean_fragment": "(n * (n + 1) / 2) * (2 * n + 1) ^ 2 ≤ (A + A).card * (A * A).card ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bb985117d8679e8c82fb586e81020d845d4f97c6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the displayed inequality for every finite set of positive integers. Direct enumeration of the sums and products of {1, 2} gives a complete counterexample to that universal inequality.",
+      "credit": "Kevin O’Bryant posed the inequality in Conjecture 1 on page 2 of arXiv:2411.08139v2. His Theorem 5 on page 19 gives SPP(2) = {(3, 3)}, from which the failure of the printed inequality follows by substitution.",
+      "motivation": "Conjecture 1 in O’Bryant’s study of sum-product pairs asks for a joint lower bound in which the product-set cardinality is squared. The exact spectrum at two elements gives a direct test of the displayed bound.",
+      "statement": "Let $A$ be a set of $n$ positive integers. Is the displayed inequality in Conjecture 1 true for every such $A$?\n$$\n|A+A|\\,|AA|^2 \\ge \\frac{n(n+1)}{2}(2n+1)^2.\n$$",
+      "title": "O’Bryant’s conjectured lower bound for the sumset size times the squared product-set size"
+    },
+    "zh": {
+      "contribution": "Lean 将原式写成对每个有限正整数集合的全称命题。枚举集合 {1,2} 的和与积即可构成反例，且两边的基数与数值均能在 Lean 中精确计算。",
+      "credit": "Kevin O’Bryant 在 arXiv:2411.08139v2 第 2 页猜想 1 提出该不等式。他在第 19 页定理 5 给出 SPP(2) = {(3,3)}，把这两个基数代入印出的公式即可推出反例。",
+      "motivation": "O’Bryant 由和积谱提出一个同时约束和集与乘积集大小的下界，其中乘积集基数以平方计入。论文给出的两元素精确和积谱可以直接检验这个界。",
+      "statement": "设 $A$ 是由 $n$ 个正整数组成的集合。猜想 1 印出的不等式是否对每个这样的 $A$ 都成立？\n$$\n|A+A|\\,|AA|^2 \\ge \\frac{n(n+1)}{2}(2n+1)^2.\n$$",
+      "title": "O’Bryant 的和集基数与乘积集基数平方之积的下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-061339-157C-OBryantSumTimesSquaredProductLowerBound",
+  "review_scope": {
+    "boundary_cases": "The empty finset satisfies the positivity hypothesis and gives 0 ≤ 0. This case preserves the universal assertion if the source takes n to be positive. A singleton is admitted by the stated hypothesis and yields 9 ≤ 1, which is false.",
+    "correspondence": {
+      "conclusion": "Lean places the paper’s right-hand threshold on the left of ≤ and its weighted cardinality expression on the right. The product-set cardinality alone is squared there, and the threshold squares the whole factor 2n+1.",
+      "correspondence": "Every finite set of positive integers is represented by a finset of naturals satisfying the membership-wise positivity hypothesis. Its cardinality, sums and products coincide under that representation, and n(n+1) is even so the natural-number division by 2 is exact.",
+      "definitions": "The paper defines A+A and AA on page 1 as all pairwise sums and products. Scoped Finset addition and multiplication form those images, including pairs with equal entries, and card counts their distinct values. The local n equals A.card.",
+      "hypotheses": "The Lean condition ∀ a ∈ A, 0 < a restricts the natural-number finset to positive integers. The source binds n through the size of the set and gives no extra cardinality hypothesis in Conjecture 1.",
+      "reviewer": "site-review-QXTleO8G3HVJHT4_OkC1n0czNaLESnhJxUaEQ02SFc4",
+      "scope": "This target covers the quantitative inequality in Conjecture 1. The adjacent equivalence between equality and being a geometric progression has its own problem. O’Bryant receives credit for the question and the two-element spectrum in Theorem 5.",
+      "source_statement": "Conjecture 1 in Kevin O’Bryant’s arXiv:2411.08139v2, section 1, printed page 2, displays |A+A||AA|² ≥ n(n+1)(2n+1)²/2 for a set A of n positive integers. The frozen manuscript registers this displayed inequality as its question."
+    },
+    "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic and the Pointwise scope supply finset addition and multiplication. Membership, cardinality and arithmetic use the usual Lean definitions. Theorem 5 supplies independently checkable written evidence for the two-element values.",
+    "domains": "The quantified objects are finite subsets of the positive integers. A is a Finset ℕ with explicit strict positivity of all its members, while its cardinality and both sides of the inequality are natural numbers.",
+    "nonvacuity": "The hypothesis holds for the two distinct positive integers in A = {1, 2}. Its sumset is {2, 3, 4} and its product set is {1, 2, 4}, so the conclusion at this input is 75 ≤ 27.",
+    "preparer": "site-publication-bb985117d8679e8c82fb586e81020d845d4f97c6",
+    "reviewer": "site-review-QXTleO8G3HVJHT4_OkC1n0czNaLESnhJxUaEQ02SFc4",
+    "source_sha256": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875",
+    "target_digest": "75d408aae3d0ac2676735c79aed005d90e8e1c5ae7ae532c228d44916a379411"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin O’Bryant"
+    ],
+    "locator": "§1, p. 2, Conjecture 1, displayed inequality.",
+    "path": "README.md",
+    "prior_credit": "Kevin O’Bryant poses the inequality in Conjecture 1. His Theorem 5 gives the two-element sum-product spectrum as {(3, 3)}. Substituting n = 2 and the two cardinalities into the displayed inequality yields 27 ≥ 75, which refutes it as printed.",
+    "revision": "bb985117d8679e8c82fb586e81020d845d4f97c6",
+    "sha256": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875"
+  },
+  "source_digest": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875",
+  "sources": {
+    "README.md": {
+      "sha256": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\n\nopen scoped Pointwise\n\n/-- The quantitative inequality in Conjecture 1 of arXiv:2411.08139v2, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : Finset ℕ, (∀ a ∈ A, 0 < a) →\n    let n := A.card\n    (n * (n + 1) / 2) * (2 * n + 1) ^ 2 ≤ (A + A).card * (A * A).card ^ 2\n",
+    "state": "preparing",
+    "target_digest": "75d408aae3d0ac2676735c79aed005d90e8e1c5ae7ae532c228d44916a379411"
+  },
+  "target_id": "proposition"
+}

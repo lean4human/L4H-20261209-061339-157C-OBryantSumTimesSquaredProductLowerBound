@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The added empty-finset case gives 0 ≤ 0, so conventions about whether n starts at one give the same universal inequality. Singletons and two-element sets are admitted.",
+      "clause": "positive-integer-domain-and-universal-quantifier",
+      "conclusion": "The consequent of the implication is the printed cardinality inequality at this same A, so the outer universal quantifier ranges over all eligible sets for that inequality.",
+      "definitions": "Finset ℕ models a finite set of naturals with distinct elements. The local parameter A.card recovers the number n used to describe A in the paper.",
+      "dependencies": "Finset, Nat, membership and Nat order express the domain directly. The target uses no real-number coercions and no premise from an external theorem.",
+      "hypotheses": "The bounded universal condition on members of A excludes zero and admits every finite positive-integer set. No additional lower bound on its cardinality appears in the text of Conjecture 1.",
+      "nonvacuity": "The explicit set {1, 2} satisfies ∀ a ∈ A, 0 < a since both its members are positive, and the formal disproof specializes the quantifier at that input.",
+      "quantifiers": "The opening of Conjecture 1 gives an arbitrary set of n positive integers. Lean quantifies over every finset A, and each finite positive-integer set has that representation.",
+      "scope_and_credit": "This domain and quantifier come from O’Bryant’s Conjecture 1 on page 2. The immediately following sentence about positive reals does not extend the stated domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty A supplies no pairs and both resulting finsets are empty. If A is a singleton, each operation has one pair and returns a singleton.",
+      "clause": "cardinality-and-pointwise-sum-and-product",
+      "conclusion": "The resulting natural numbers (A + A).card and (A * A).card are the two cardinalities used in the original inequality. The product-set cardinality is then squared.",
+      "definitions": "The let binding uses A.card for n. The scoped finset sum and product take the images of the pairs under natural-number addition and multiplication, with repetitions removed before card is taken.",
+      "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic supplies the two pointwise operations, and Finset.card is ordinary finite cardinality. The Pointwise scope selects their finset instances.",
+      "hypotheses": "These operations apply to any natural-number finset. The enclosing hypothesis restricts the inputs to positive integers as in the paper, and the operations require no ordering or progression condition on A.",
+      "nonvacuity": "For A = {1, 2}, the two diagonal sums are 2 and 4 and the mixed sum is 3. The diagonal products are 1 and 4 and the mixed product is 2.",
+      "quantifiers": "The paper ranges independently over both a and b in A for each sum and product. The scoped finset operations range over the same pairs, including diagonal choices.",
+      "scope_and_credit": "The definitions are those in O’Bryant’s introduction on page 1. The pair (3, 3) for a two-element positive-integer set agrees with his Theorem 5 on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the threshold vanishes. For A = {1, 2} the threshold is (2·3/2)·5² = 75 while the weighted cardinality expression is 3·3² = 27.",
+      "clause": "literal-quantitative-lower-bound-formula",
+      "conclusion": "The paper prints a greater-than-or-equal sign with the weighted cardinality expression first. Lean expresses that same comparison as threshold ≤ (A + A).card * (A * A).card ^ 2, with the printed plus in 2n+1.",
+      "definitions": "The factor n(n+1)/2 is computed before multiplication by (2n+1)². One of n and n+1 is even, so the Nat quotient is the exact integer in the printed threshold.",
+      "dependencies": "The factorization and order comparison use natural-number arithmetic, and the two cardinalities are computed from Mathlib finsets. The written numerical check also follows from Theorem 5.",
+      "hypotheses": "The comparison applies under the positivity hypothesis for A. Its arithmetic forms require only that n is the natural number A.card, and they are defined also at n = 0.",
+      "nonvacuity": "The set {1, 2} instantiates all the input conditions and yields a false comparison. This gives a witness against the entire universal lower-bound assertion.",
+      "quantifiers": "The displayed inequality is the consequent for each A satisfying positivity, and n is fixed to the cardinality of that same A.",
+      "scope_and_credit": "The threshold and direction are exactly those printed by O’Bryant on page 2. The separate equality characterization has its own registration, and Theorem 5 is credited for the written two-element spectrum used to refute the inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1533bb0a59200a37b0b4cff0e2167577b1a42c853f8a06bc85f91e1093da4ba3",
+  "repository": "lean4human/L4H-20261209-061339-157C-OBryantSumTimesSquaredProductLowerBound",
+  "reviewer_operation": "site-review-QXTleO8G3HVJHT4_OkC1n0czNaLESnhJxUaEQ02SFc4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The registered problem is the displayed inequality of Conjecture 1 on page 2 of arXiv:2411.08139v2. Its universal quantifier, positive-integer domain, cardinality parameter, pairwise sum and product definitions from page 1, comparison direction and both factors are all represented. The next sentence in Conjecture 1 asks for a geometric-progression equality characterization, assigned separately as L4H-20261209-061856-3B7D-OBryantSumProductGeometricProgressionEquality. The adjacent positive-real observation and Conjecture 2 also concern separate assertions. O’Bryant’s Theorem 5 on page 19, with its proof beginning on page 21, gives the two-element spectrum, which implies the disproof after substitution into the displayed formula.",
+  "source_digest": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875",
+  "target_id": "proposition"
+}

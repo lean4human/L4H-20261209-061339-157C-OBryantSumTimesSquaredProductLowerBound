@@ -24,6 +24,30 @@
           "value": "这个不等式定量限制和集与乘积集能同时有多小，其中乘积集基数以平方计入。定理 5 给出小基数的精确和积谱，可用来检验印出的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty finset satisfies the positivity hypothesis and gives 0 ≤ 0. This case preserves the universal assertion if the source takes n to be positive. A singleton is admitted by the stated hypothesis and yields 9 ≤ 1, which is false.",
+        "correspondence": {
+          "conclusion": "Lean places the paper’s right-hand threshold on the left of ≤ and its weighted cardinality expression on the right. The product-set cardinality alone is squared there, and the threshold squares the whole factor 2n+1.",
+          "correspondence": "Every finite set of positive integers is represented by a finset of naturals satisfying the membership-wise positivity hypothesis. Its cardinality, sums and products coincide under that representation, and n(n+1) is even so the natural-number division by 2 is exact.",
+          "definitions": "The paper defines A+A and AA on page 1 as all pairwise sums and products. Scoped Finset addition and multiplication form those images, including pairs with equal entries, and card counts their distinct values. The local n equals A.card.",
+          "hypotheses": "The Lean condition ∀ a ∈ A, 0 < a restricts the natural-number finset to positive integers. The source binds n through the size of the set and gives no extra cardinality hypothesis in Conjecture 1.",
+          "reviewer": "site-review-QXTleO8G3HVJHT4_OkC1n0czNaLESnhJxUaEQ02SFc4",
+          "scope": "This target covers the quantitative inequality in Conjecture 1. The adjacent equivalence between equality and being a geometric progression has its own problem. O’Bryant receives credit for the question and the two-element spectrum in Theorem 5.",
+          "source_statement": "Conjecture 1 in Kevin O’Bryant’s arXiv:2411.08139v2, section 1, printed page 2, displays |A+A||AA|² ≥ n(n+1)(2n+1)²/2 for a set A of n positive integers. The frozen manuscript registers this displayed inequality as its question."
+        },
+        "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic and the Pointwise scope supply finset addition and multiplication. Membership, cardinality and arithmetic use the usual Lean definitions. Theorem 5 supplies independently checkable written evidence for the two-element values.",
+        "domains": "The quantified objects are finite subsets of the positive integers. A is a Finset ℕ with explicit strict positivity of all its members, while its cardinality and both sides of the inequality are natural numbers.",
+        "evidence": {
+          "audit_sha256": "083b3e014cf30fda59893cc095504df0088e4e7e5a0e6714d5ca857177cfb2fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1533bb0a59200a37b0b4cff0e2167577b1a42c853f8a06bc85f91e1093da4ba3"
+        },
+        "nonvacuity": "The hypothesis holds for the two distinct positive integers in A = {1, 2}. Its sumset is {2, 3, 4} and its product set is {1, 2, 4}, so the conclusion at this input is 75 ≤ 27.",
+        "preparer": "site-publication-bb985117d8679e8c82fb586e81020d845d4f97c6",
+        "reviewer": "site-review-QXTleO8G3HVJHT4_OkC1n0czNaLESnhJxUaEQ02SFc4",
+        "source_sha256": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875",
+        "target_digest": "75d408aae3d0ac2676735c79aed005d90e8e1c5ae7ae532c228d44916a379411"
+      },
       "source": {
         "authors": [
           "Kevin O’Bryant"
@@ -34,7 +58,7 @@
         "revision": "bb985117d8679e8c82fb586e81020d845d4f97c6",
         "sha256": "9c65c98a97e390970b3d98f0e6fec21e582cfe455e9d323b8a6753bff660c875"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75d408aae3d0ac2676735c79aed005d90e8e1c5ae7ae532c228d44916a379411"
     }
   }
